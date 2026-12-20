@@ -25,7 +25,7 @@ public class Recurssion {
         if (start > end) {
             return 0;
         }
-        if(start == end){
+        if (start == end) {
             return a[start];
         }
 
@@ -33,12 +33,12 @@ public class Recurssion {
         int s = a[start];
 
         // 3. Recursion: skip one element
-        int rest = sumAlternate(a, start +2, end);
+        int rest = sumAlternate(a, start + 2, end);
 
         // 4. Merge the results
         int total = s + rest;
         return total;
-   }
+    }
 
     private static int sumAlternateFromBack(int[] a, int start, int end) {
 
@@ -46,7 +46,7 @@ public class Recurssion {
         if (end < start) {
             return 0;
         }
-        if (end == start){
+        if (end == start) {
             return a[end];
         }
 
@@ -62,8 +62,8 @@ public class Recurssion {
 
     public static void main(String[] args) {
 
-        int[] a = {1,2,3,4,5, 6};
-        int sum = addAll(a, 0,  a.length-1);
+        int[] a = {-1,0,-3};
+        int sum = addAll(a, 0, a.length - 1);
         System.out.println(sum);
         // Call m1()
         //m1(1);
@@ -72,7 +72,7 @@ public class Recurssion {
 
         // Sum of alternate array elements (11 + 13 + 15)
         //int alternateResult = sumAlternate(a, 0, a.length - 1);
-       // System.out.println("Sum of alternate elements: " + alternateResult);
+        // System.out.println("Sum of alternate elements: " + alternateResult);
     }
 
     private static void addBoth(int[] a, int left, int right) {
@@ -80,7 +80,7 @@ public class Recurssion {
             System.out.print(a[left]);
             return;
         }
-        if(left > right) {
+        if (left > right) {
             return;
         }
         // 1. reducing the problem by one
@@ -89,31 +89,32 @@ public class Recurssion {
 
         addBoth(a, left + 1, right - 1);
     }
+
     private static int addAll(int[] a, int left, int right) {
-        // 4. exit condition(s)
         if (left > right) {
             return 0;
         }
-
         if (left == right) {
+            if (a[left] % 2 == 0) {
+                return 0;
+            }
+            System.out.println(a[left]);
             return a[left];
         }
-
-        if (areBothOdd(left, right)){
-
+        int sum = 0;
+        if (a[left] % 2 == 1 && a[right] % 2 == 1) {
+            sum = a[left] + a[right];
+            System.out.println(a[left] + "+" + a[right]);
         }
-        // 1. reducing the problem by 1
-        int sum = a[left] + a[right];
-        // 2. recursion - assume that recursive call with get the result from the rest of the array
-        int sumFromRest = addAll(a, left + 1, right - 1);
-        // 3. merging the resuls from step 1 and 2
-        int total= sum + sumFromRest;
-        return total;
-    }
-    private static boolean areBothOdd(int left, int right){
-        if (left % 2 == 1 && right % 2 == 1){
-            return true;
 
-        }
+        int rest = addAll(a, left + 1, right - 1);
+        return sum + rest;
+
+//    private static boolean areBothOdd(int left, int right){
+//        if (left % 2 == 1 && right % 2 == 1){
+//            return true;
+//        }
+//        return false;
+//    }
     }
 }
