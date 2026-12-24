@@ -109,12 +109,20 @@ public class Recurssion {
 
         int rest = addAll(a, left + 1, right - 1);
         return sum + rest;
-
 //    private static boolean areBothOdd(int left, int right){
 //        if (left % 2 == 1 && right % 2 == 1){
 //            return true;
 //        }
 //        return false;
 //    }
+    }
+
+    private static int findPeak(int[] a, int pointer) {
+        if (a[pointer] > a[pointer - 1] && a[pointer] > a[pointer + 1]) {
+            System.out.println(a[pointer]);
+            return a[pointer];
+        }
+
+        return findPeak(a, pointer + 1);
     }
 }
